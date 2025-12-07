@@ -1,0 +1,39 @@
+{
+  "type": "record",
+  "name": "MessageEvent",
+  "namespace": "com.kafka.producer.avro",
+  "doc": "Avro schema for Kafka message events",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "doc": "Unique message identifier"
+    },
+    {
+      "name": "timestamp",
+      "type": "long",
+      "doc": "Message timestamp in milliseconds"
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "doc": "The message content"
+    },
+    {
+      "name": "source",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Source of the message"
+    },
+    {
+      "name": "metadata",
+      "type": {
+        "type": "map",
+        "values": "string"
+      },
+      "default": {},
+      "doc": "Additional metadata as key-value pairs"
+    }
+  ]
+}
+
